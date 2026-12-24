@@ -1,0 +1,63 @@
+site_name: snmp4go
+site_description: A Go-native SNMP manager and agent library
+site_url: https://wasim-nihal.github.io/snmp4go/
+repo_url: https://github.com/wasim-nihal/snmp4go
+repo_name: wasim/snmp4go
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - User guide:
+      - Building an agent: guide/agent.md
+      - Building a manager: guide/manager.md
+      - MIB parsing: guide/mib-parsing.md
+      - Generating Go code from MIBs: guide/mib-codegen.md
+      - SNMPv3 and security: guide/security.md
+      - Notifications: guide/notifications.md
+      - Framework MIBs: guide/framework-mibs.md
+      - Deployment and hardening: guide/deployment.md
+  - Reference:
+      - RFC coverage: reference/rfc-coverage.md
+      - Known limitations: reference/limitations.md
+      - Examples: reference/examples.md
+      - Troubleshooting / FAQ: reference/faq.md
+      - Migration: reference/migration.md
+      - Versioning and stability: reference/stability.md
+      - API reference: https://pkg.go.dev/github.com/wasim-nihal/snmp4go
+  - Project:
+      - Architecture: architecture.md
+      - Performance: PERFORMANCE.md

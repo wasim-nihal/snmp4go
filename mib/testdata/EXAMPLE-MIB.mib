@@ -1,0 +1,117 @@
+EXAMPLE-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE,
+    Integer32, Counter64, enterprises
+        FROM SNMPv2-SMI
+    DisplayString, RowStatus
+        FROM SNMPv2-TC;
+
+exampleMIB MODULE-IDENTITY
+    LAST-UPDATED "202612220000Z"
+    ORGANIZATION "Example"
+    CONTACT-INFO "noc@example.com"
+    DESCRIPTION "An example enterprise MIB for snmp4go code generation."
+    ::= { enterprises 99999 }
+
+exampleObjects OBJECT IDENTIFIER ::= { exampleMIB 1 }
+exampleNotifications OBJECT IDENTIFIER ::= { exampleMIB 2 }
+
+DeviceState ::= TEXTUAL-CONVENTION
+    STATUS current
+    DESCRIPTION "Operational state of the device."
+    SYNTAX INTEGER { unknown(0), up(1), down(2), degraded(3) }
+
+exampleDeviceName OBJECT-TYPE
+    SYNTAX DisplayString (SIZE (0..64))
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION "Human-readable device name."
+    ::= { exampleObjects 1 }
+
+exampleDeviceState OBJECT-TYPE
+    SYNTAX DeviceState
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Current operational state."
+    ::= { exampleObjects 2 }
+
+examplePacketCount OBJECT-TYPE
+    SYNTAX Counter64
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Packets processed since boot."
+    ::= { exampleObjects 3 }
+
+exampleMode OBJECT-TYPE
+    SYNTAX INTEGER { auto(0), manual(1), maintenance(2) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION "Operating mode."
+    DEFVAL { auto }
+    ::= { exampleObjects 4 }
+
+exampleSensorTable OBJECT-TYPE
+    SYNTAX SEQUENCE OF ExampleSensorEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Table of sensors."
+    ::= { exampleObjects 5 }
+
+exampleSensorEntry OBJECT-TYPE
+    SYNTAX ExampleSensorEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "One sensor."
+    INDEX { exampleSensorIndex }
+    ::= { exampleSensorTable 1 }
+
+ExampleSensorEntry ::= SEQUENCE {
+    exampleSensorIndex       Integer32,
+    exampleSensorDescr       DisplayString,
+    exampleSensorTemperature Integer32,
+    exampleSensorStatus      RowStatus
+}
+
+exampleSensorIndex OBJECT-TYPE
+    SYNTAX Integer32 (1..2147483647)
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Sensor index."
+    ::= { exampleSensorEntry 1 }
+
+exampleSensorDescr OBJECT-TYPE
+    SYNTAX DisplayString (SIZE (0..64))
+    MAX-ACCESS read-create
+    STATUS current
+    DESCRIPTION "Sensor description."
+    ::= { exampleSensorEntry 2 }
+
+exampleSensorTemperature OBJECT-TYPE
+    SYNTAX Integer32 (-100..200)
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Temperature in degrees Celsius."
+    ::= { exampleSensorEntry 3 }
+
+exampleSensorStatus OBJECT-TYPE
+    SYNTAX RowStatus
+    MAX-ACCESS read-create
+    STATUS current
+    DESCRIPTION "Row status."
+    ::= { exampleSensorEntry 4 }
+
+exampleOverheat OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS accessible-for-notify
+    STATUS current
+    DESCRIPTION "Temperature that triggered the notification."
+    ::= { exampleObjects 6 }
+
+exampleOverheatNotification NOTIFICATION-TYPE
+    OBJECTS { exampleOverheat }
+    STATUS current
+    DESCRIPTION "A sensor exceeded its threshold."
+    ::= { exampleNotifications 1 }
+
+END

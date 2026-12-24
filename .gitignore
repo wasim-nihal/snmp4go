@@ -1,0 +1,6 @@
+*.test
+*.prof
+*.out
+coverage.txt
+site/
+.DS_Store
