@@ -1,7 +1,7 @@
 # snmp4go
 
-[![CI](https://github.com/wasim-nihal/snmp4go/actions/workflows/ci.yml/badge.svg)](https://github.com/wasim-nihal/snmp4go/actions/workflows/ci.yml)
-[![Docs](https://github.com/wasim-nihal/snmp4go/actions/workflows/docs.yml/badge.svg)](https://wasim-nihal.github.io/snmp4go/)
+[![CI](https://github.com/wasim-nihal/snmp4go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wasim-nihal/snmp4go/actions/workflows/ci.yml)
+[![Docs](https://github.com/wasim-nihal/snmp4go/actions/workflows/docs.yml/badge.svg?branch=main)](https://wasim-nihal.github.io/snmp4go/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/wasim-nihal/snmp4go.svg)](https://pkg.go.dev/github.com/wasim-nihal/snmp4go)
 
 A Go-native SNMP library for building **managers** and **agents**.
