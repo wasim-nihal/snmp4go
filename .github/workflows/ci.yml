@@ -34,4 +34,4 @@ jobs:
       - name: SNMP4J manager benchmark (informational)
         env:
           REQUIRE_UDP: '1'
-        run: ./e2e/external/bench.sh
+        run: bash ./e2e/external/bench.sh
