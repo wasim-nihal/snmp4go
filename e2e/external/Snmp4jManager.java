@@ -34,7 +34,16 @@ public class Snmp4jManager {
                 ? new DefaultUdpTransportMapping()
                 : new DefaultTcpTransportMapping(new TcpAddress("127.0.0.1/0"), false);
         Snmp snmp = new Snmp(transport);
-        USM usm = new USM(SecurityProtocols.getInstance(),
+        // Register every protocol the fixture uses explicitly: newer
+        // SNMP4J defaults omit legacy MD5/DES, which otherwise makes
+        // authPriv for bob fail locally with "Unsupported security level".
+        SecurityProtocols protocols = SecurityProtocols.getInstance();
+        protocols.addAuthenticationProtocol(new AuthMD5());
+        protocols.addAuthenticationProtocol(new AuthSHA());
+        protocols.addAuthenticationProtocol(new AuthHMAC192SHA256());
+        protocols.addPrivacyProtocol(new PrivDES());
+        protocols.addPrivacyProtocol(new PrivAES128());
+        USM usm = new USM(protocols,
                 new OctetString(MPv3.createLocalEngineID()), 0);
         SecurityModels.getInstance().addSecurityModel(usm);
         addUser(snmp, "alice", AuthHMAC192SHA256.ID, PrivAES128.ID);
