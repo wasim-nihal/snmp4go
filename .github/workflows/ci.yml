@@ -30,7 +30,7 @@ jobs:
         env:
           REQUIRE_EXTERNAL: '1'
           REQUIRE_UDP: '1'
-        run: ./e2e/external/run.sh
+        run: bash ./e2e/external/run.sh
       - name: SNMP4J manager benchmark (informational)
         env:
           REQUIRE_UDP: '1'
